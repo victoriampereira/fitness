@@ -302,3 +302,7 @@ A lista completa de mudanças está nos commits do repositório (`git log`), de 
 
 ## 27/11 — v115
 - Treino intervalado: removida a mensagem "N trechos somados. Toque nos km ou no tempo para ajustar." (continua só o aviso "Ajustado por você" com o botão "usar a soma" quando houver ajuste manual).
+
+## 29/11 — v116
+- Ajuste da semana 6 gravado às 17h38 (corrida −0:22 em relação ao previsto → ritmos −5 s/km; escada mantida) para valer já a partir da semana 7.
+- Distâncias dos longões recalibradas (ela fez 8 km a 6:04 no longão da semana 6, previsto 7,3 km a 6:41): semana 7 7,8 → 8,5 km; semana 8 8,3 → 9 km; semana 9 8,8 → 9,5 km; semana 10 9,5 → 10 km. As outras corridas ficaram iguais. A meia (semana 12+) continua a partir de 10,5 km.
