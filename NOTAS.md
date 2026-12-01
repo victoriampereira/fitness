@@ -306,3 +306,12 @@ A lista completa de mudanças está nos commits do repositório (`git log`), de 
 ## 29/11 — v116
 - Ajuste da semana 6 gravado às 17h38 (corrida −0:22 em relação ao previsto → ritmos −5 s/km; escada mantida) para valer já a partir da semana 7.
 - Distâncias dos longões recalibradas (ela fez 8 km a 6:04 no longão da semana 6, previsto 7,3 km a 6:41): semana 7 7,8 → 8,5 km; semana 8 8,3 → 9 km; semana 9 8,8 → 9,5 km; semana 10 9,5 → 10 km. As outras corridas ficaram iguais. A meia (semana 12+) continua a partir de 10,5 km.
+
+## 30/11 — v117 · Replanejamento por especialista (semanas 7 a 12)
+**Diagnóstico das 6 semanas:** volume 11,4 → 14,7 → 15,1 → 16,6 → 18,2 → 20,5 km (+80% em 5 semanas, sempre subindo, sem semana leve), mais escada HIIT de 30 min 3×/semana. Leves e longões feitos a 6:04–6:20, bem mais rápidos que o previsto (6:32–6:41). Repetições de 1 km a 4:56–5:16 (muito acima do previsto 5:47).
+**Falhas do plano anterior:** (1) leve e longão usavam o mesmo ritmo; (2) o ajuste semanal comparava TODAS as corridas com o previsto e apertava leve e qualidade juntos, então os ritmos aceleravam toda semana por conta própria; (3) os longões subiam +0,5 km por semana sem semana de descarga e sem redução antes da prova (o longão de 10 km caía 5 dias antes dos 7,5 km de 31/12).
+**Novo programa (corridas):**
+- Ritmos: leve 6:30 (6:20–6:45), longão 6:40 (letra G = leve + 10 s), contínuo 5:58→5:52, prova 5:55→5:50, 1 km forte 5:20→5:15, tiros de 400 m ~5:05. Tabela NEWP das semanas 7 a 11.
+- Volume: S7 21,5 km (consolidar) · S8 ~14 km (descarga do Acatenango: 1 km forte 3×, leve curto de 4 km na véspera, recuperação de 5 km no dia 13 só se as pernas estiverem bem) · S9 22,3 km (pico: ritmo de prova 2 × 2,5 km, longão 8,5) · S10 18,5 km (redução: simulado 3 km a ritmo de prova, longão 7) · S11 prova de 31/12 · S12 19,4 km (volta leve pós-prova, sem tiros).
+- Ajuste automático: só os treinos de qualidade (contínuo, ritmo de prova, 1 km forte, tiros, simulado, progressivo, fartlek) puxam o ritmo para mais rápido, no máximo −5 s/km por semana. Leve e longão só ficam mais leves se pular treinos ou correr bem abaixo do previsto. Os ajustes antigos (semanas 1 a 6) deixam de contar a partir da semana 7 (offs com semana ≥ 7).
+- Revisar o bloco da meia (semana 13 em diante) depois da prova de 31/12.

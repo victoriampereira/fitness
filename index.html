@@ -1088,15 +1088,16 @@ const RW=[420,420,415,410,406,402,398,395,392,390,390];
 let CURW=0;
 let adj=[],PROFILE=null,RACEW=31;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function offs(w,f,a,b){if(w>=RACEW)return 0;const rc=isLegacy()&&w>=3;return clamp(adj.filter(x=>!x.desfeito&&x.semana<=w&&(!rc||x.semana>=3)).reduce((s,x)=>s+(x[f]||0),0),a,b)}
+function offs(w,f,a,b){if(w>=RACEW)return 0;const rc=isLegacy()&&w>=3,rc2=isLegacy()&&w>=6;return clamp(adj.filter(x=>!x.desfeito&&x.semana<=w&&(!rc||x.semana>=3)&&(!rc2||x.semana>=7)).reduce((s,x)=>s+(x[f]||0),0),a,b)}
 /* replanejado em 07/11 com as semanas 1 a 3 (15,1 km na semana 3; tiros de 400 m em ~2:02; leves de 6:24 a 6:58).
    Ritmos por semana, da 4 à 11: [leve, tiros 400 m, ritmo de prova, 1 km forte, contínuo] em s/km. Meta da prova: 5:50/km (43:45). */
-const NEWP=[[418,311,365,332,375],[414,308,362,330,372],[411,305,360,327,370],[407,303,358,324,368],[404,300,355,321,365],[401,298,352,319,362],[398,295,350,316,360],[398,295,350,316,360]];
+const NEWP=[[418,311,365,332,375],[414,308,362,330,372],[411,305,360,327,370],[390,305,355,320,358],[390,305,355,320,358],[388,303,352,318,355],[388,303,350,316,353],[388,300,350,315,352]];
+/* replanejado em 30/11 (semanas 7 a 11): leve a 6:30, longão 10 s/km mais lento (letra G), qualidade nos ritmos abaixo; só ajustes da semana 7 em diante contam. */
 /* meia maratona (10/11): meta 2h15 = 6:24/km. Da semana 12 em diante os ritmos seguem melhorando devagar. */
 const HM_PACE=384;
 function legP(w){if(w<=10)return NEWP[w-3];const k=Math.min(w-11,20),f=k/20,lerp=(a,b)=>Math.round(a+(b-a)*f);return [lerp(398,390),lerp(296,284),HM_PACE,lerp(317,305),lerp(362,350)]}
-function paceSec(k){if(k==="H"&&isLegacy())return HM_PACE+offs(CURW,"dr",-20,20);if(typeof k!=="number"&&isLegacy()&&CURW>=3&&legP(CURW)){const P=legP(CURW),dl=offs(CURW,"dl",-20,20),dr=offs(CURW,"dr",-20,20);return {L:P[0]+dl,T:P[1]+dr,R:P[2]+dr,F:P[3]+dr,C:P[4]+dr,W:600}[k]}
-  const c=capKm(CURW),pc=720/c,R=RW[CURW]+offs(CURW,"dr",-20,20),L=pc+80+offs(CURW,"dl",-20,20);return typeof k==="number"?k:{L:L,T:Math.min(R-20,pc-15),R:R,F:Math.min(R-12,pc),C:R+10,W:600}[k]}
+function paceSec(k){if(k==="H"&&isLegacy())return HM_PACE+offs(CURW,"dr",-20,20);if(typeof k!=="number"&&isLegacy()&&CURW>=3&&legP(CURW)){const P=legP(CURW),dl=offs(CURW,"dl",-20,20),dr=offs(CURW,"dr",-20,20);return {L:P[0]+dl,G:P[0]+dl+10,T:P[1]+dr,R:P[2]+dr,F:P[3]+dr,C:P[4]+dr,W:600}[k]}
+  const c=capKm(CURW),pc=720/c,R=RW[CURW]+offs(CURW,"dr",-20,20),L=pc+80+offs(CURW,"dl",-20,20);return typeof k==="number"?k:{L:L,G:L+10,T:Math.min(R-20,pc-15),R:R,F:Math.min(R-12,pc),C:R+10,W:600}[k]}
 function zones(){return {L:mmss(paceSec("L")),T:mmss(paceSec("T")),R:mmss(paceSec("R")),F:mmss(paceSec("F")),C:mmss(paceSec("C"))}}
 // corridas de cada semana: [título, detalhe, km, pace]  ({L} leve · {T} tiros · {R} prova · {F} forte)
 // corridas: [título, detalhe, trechos]; trecho = ["k",km,pace] ou ["m",minutos,pace]; pace: L leve · T tiros · R prova · F forte · W caminhada · ou segundos/km
@@ -1118,30 +1119,31 @@ const RUNS=[
  [["Progressivo","3,5 km a {L} + 2,5 km a {R}",[["k",3.5,"L"],["k",2.5,"R"]]],
   ["1 km forte","10 min a {L} + 4 × 1 km a {F}, com 2 min parado entre eles + 5 min solto a {L}",[["m",10,"L"],["k",4,"F"],["m",5,"L"]]],
   ["Longão","Tudo no mesmo ritmo",[["k",7.3,"L"]]]],
+ [["Leve","Ritmo de conversa, bem solto",[["k",7,"L"]]],
+  ["Contínuo","2 km a {L} + 3,5 km a {C} + 1 km solto a {L}",[["k",2,"L"],["k",3.5,"C"],["k",1,"L"]]],
+  ["Longão","Devagar: pode até ficar mais lento que o leve",[["k",8,"G"]]]],
+ [["Leve curto","Semana do Acatenango: só soltar as pernas",[["k",4,"L"]]],
+  ["1 km forte","10 min a {L} + 4 × 1 km a {F}, com 2 min parado entre eles + 5 min solto a {L}",[["m",10,"L"],["k",4,"F"],["m",5,"L"]]],
+  ["Recuperação","Depois da descida: só se as pernas estiverem bem. Se não, descanse",[["k",5,"G"]]]],
  [["Leve","Ritmo de conversa",[["k",6.5,"L"]]],
-  ["Contínuo","1,5 km a {L} + 4 km a {C} + 1 km solto a {L}",[["k",1.5,"L"],["k",4,"C"],["k",1,"L"]]],
-  ["Longão","Tudo no mesmo ritmo",[["k",8.5,"L"]]]],
- [["Leve","Ritmo de conversa",[["k",6.5,"L"]]],
-  ["1 km forte","10 min a {L} + 5 × 1 km a {F}, com 2 min parado entre eles + 5 min solto a {L}",[["m",10,"L"],["k",5,"F"],["m",5,"L"]]],
-  ["Longão","Tudo no mesmo ritmo",[["k",9,"L"]]]],
- [["Leve + acelerações","6,5 km a {L} + 4 × 100 m acelerando a {T}, com 1 min parado entre eles",[["k",6.5,"L"],["k",.4,"T"]]],
   ["Ritmo de prova","10 min a {L} + 2 × 2,5 km a {R}, com 3 min parado entre eles + 5 min solto a {L}",[["m",10,"L"],["k",5,"R"],["m",5,"L"]]],
-  ["Longão","Tudo no mesmo ritmo",[["k",9.5,"L"]]]],
- [["Leve","Ritmo de conversa",[["k",7,"L"]]],
-  ["Simulado","2 km a {L} + 4 km a {R} + 1 km solto a {L}",[["k",2,"L"],["k",4,"R"],["k",1,"L"]]],
-  ["Longão","O mais longo do plano",[["k",10,"L"]]]],
+  ["Longão","O mais longo antes da prova",[["k",8.5,"G"]]]],
+ [["Leve","Redução da carga para a prova",[["k",5.5,"L"]]],
+  ["Simulado curto","2 km a {L} + 3 km a {R} + 1 km solto a {L}",[["k",2,"L"],["k",3,"R"],["k",1,"L"]]],
+  ["Longão curto","Pernas leves para a prova",[["k",7,"G"]]]],
  [["Ativação","3 km a {L} + 3 × 200 m a {F}, com 1 min parado entre eles",[["k",3,"L"],["k",.6,"F"]]]]
 ];
 // semanas 12 a 32 (índices 11 a 31): rumo aos 21 km em 29/05/2027; total da semana sempre crescendo até a semana 30
 function halfRuns(w){const k=w-11;
-  if(w===30)return [["Leve","Ritmo de conversa",[["k",7,"L"]]],["Ritmo de meia","10 min a {L} + 2 × 2 km a {H}, com 2 min parado entre eles + 5 min solto a {L}",[["m",10,"L"],["k",4,"H"],["m",5,"L"]]],["Longão","Polimento: mais curto para chegar descansada",[["k",12,"L"]]]];
+  if(w===11)return [["Leve de volta","Depois da prova: bem solto, sem olhar o pace",[["k",6,"L"]]],["Leve + acelerações","5 km a {L} + 4 × 100 m acelerando a {T}, com 1 min parado entre eles",[["k",5,"L"],["k",.4,"T"]]],["Longão","Tudo no mesmo ritmo",[["k",8,"G"]]]];
+  if(w===30)return [["Leve","Ritmo de conversa",[["k",7,"L"]]],["Ritmo de meia","10 min a {L} + 2 × 2 km a {H}, com 2 min parado entre eles + 5 min solto a {L}",[["m",10,"L"],["k",4,"H"],["m",5,"L"]]],["Longão","Polimento: mais curto para chegar descansada",[["k",12,"G"]]]];
   if(w===31)return [["Leve","Ritmo de conversa",[["k",5,"L"]]],["Ativação","3 km a {L} + 4 × 200 m a {H}, com 1 min parado entre eles",[["k",3,"L"],["k",.8,"H"]]]];
   const lng=Math.min(19,10+0.5*k),q=k%4;let Q;
   if(q===0){const n=Math.min(12,8+Math.floor(k/4));Q=["Tiros de 400 m","15 min a {L} + "+n+" × 400 m a {T}, com 90 s parado entre eles + 10 min solto a {L}",[["m",15,"L"],["k",n*.4,"T"],["m",10,"L"]]]}
   else if(q===1){const n=k<9?2:3;Q=["Ritmo de meia","10 min a {L} + "+n+" × 3 km a {H}, com 2 min parado entre eles + 5 min solto a {L}",[["m",10,"L"],["k",3*n,"H"],["m",5,"L"]]]}
   else if(q===2){const n=Math.min(7,5+Math.floor(k/6));Q=["1 km forte","15 min a {L} + "+n+" × 1 km a {F}, com 2 min parado entre eles + 10 min solto a {L}",[["m",15,"L"],["k",n,"F"],["m",10,"L"]]]}
   else{const c=Math.min(8,4+Math.round(k/4));Q=["Contínuo","1,5 km a {L} + "+nf(c)+" km a {C} + 1 km solto a {L}",[["k",1.5,"L"],["k",c,"C"],["k",1,"L"]]]}
-  const L=lng>=12&&k%3===2?["Longão com final forte",nf(lng-3)+" km a {L} + 3 km a {H}",[["k",lng-3,"L"],["k",3,"H"]]]:["Longão",lng===19?"O mais longo do plano":"Tudo no mesmo ritmo",[["k",lng,"L"]]];
+  const L=lng>=12&&k%3===2?["Longão com final forte",nf(lng-3)+" km a {L} + 3 km a {H}",[["k",lng-3,"G"],["k",3,"H"]]]:["Longão",lng===19?"O mais longo do plano":"Tudo no mesmo ritmo",[["k",lng,"G"]]];
   const acc=k%3===1,target=24+0.8*k,qk=runStats(Q[2]).km,ek=Math.max(5,Math.min(12,Math.round((target-lng-qk-(acc?.4:0))*10)/10));
   const E=acc?["Leve + acelerações",nf(ek)+" km a {L} + 4 × 100 m acelerando a {T}, com 1 min parado entre eles",[["k",ek,"L"],["k",.4,"T"]]]:["Leve","Ritmo de conversa",[["k",ek,"L"]]];
   return [E,Q,L]}
@@ -1590,13 +1592,13 @@ const weekIdx=()=>Math.floor((Date.now()-START.getTime()+6*36e5)/(7*864e5));
 function evaluateWeek(w){
   const W=planWeeksMoved(),prev=W[w-1];let runs=0,doneRuns=0,diffs=[],hard=0,escP=0,more=0,less=0,extra=0;
   prev.days.forEach(({date,items})=>{const v=days[key(date)]||{};items.forEach(it=>{
-    if(it.k==="run"&&!it.cooper){runs++;if(v.km>0){doneRuns++;if(v.pace&&it.avg)diffs.push(v.pace-it.avg)}}
+    if(it.k==="run"&&!it.cooper){runs++;if(v.km>0){doneRuns++;if(v.pace&&it.avg&&!/Leve|Longão|Recupera|Corre e caminha|Ativação/.test(it.t))diffs.push(v.pace-it.avg)}}
     if(it.k==="esc"){escP++;const lv=+v.esc||0;if(lv>=it.n+1){more++;extra+=lv-it.n}else if(lv<it.n)less++}})});
   let dr=0,dl=0,de=0;const m=[];const avg=diffs.length?diffs.reduce((a,b)=>a+b,0)/diffs.length:null;
   if(runs){
     if(doneRuns<runs-1){dr=5;dl=5;m.push("Corrida: "+doneRuns+" de "+runs+" treinos feitos. Ritmos 5 s/km mais leves para você retomar com calma.")}
-    else if(avg===null){m.push("Corrida: sem pace lançado na semana passada, então os ritmos ficaram iguais. Lance o pace médio para o app conseguir ajustar.")}
-    else if(avg<=-10){dr=-5;dl=-5;m.push("Corrida: você correu em média "+mmss(-avg)+" mais rápido que o previsto. Ritmos 5 s/km mais rápidos a partir de agora.")}
+    else if(avg===null){m.push("Corrida: sem pace lançado nos treinos de qualidade da semana passada, então os ritmos ficaram iguais. Lance o pace médio para o app conseguir ajustar.")}
+    else if(avg<=-10){dr=-5;m.push("Corrida: nos treinos de qualidade você correu em média "+mmss(-avg)+" mais rápido que o previsto. Ritmos de qualidade 5 s/km mais rápidos. Leve e longão ficam no mesmo ritmo, porque precisam ser fáceis.")}
     else if(avg>=15){dr=5;dl=5;m.push("Corrida: você correu em média "+mmss(avg)+" mais devagar que o previsto. Ritmos 5 s/km mais leves esta semana.")}
     else m.push("Corrida: você está no ritmo certo"+(avg!==null?" (diferença média de "+(avg<0?"−":"+")+mmss(Math.abs(avg))+")":"")+". Ritmos mantidos.")}
   if(escP){
