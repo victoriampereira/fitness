@@ -1090,8 +1090,8 @@ let adj=[],PROFILE=null,RACEW=31;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function offs(w,f,a,b){if(w>=RACEW)return 0;const rc=isLegacy()&&w>=3,rc2=isLegacy()&&w>=6;return clamp(adj.filter(x=>!x.desfeito&&x.semana<=w&&(!rc||x.semana>=3)&&(!rc2||x.semana>=7)).reduce((s,x)=>s+(x[f]||0),0),a,b)}
 /* replanejado em 07/11 com as semanas 1 a 3 (15,1 km na semana 3; tiros de 400 m em ~2:02; leves de 6:24 a 6:58).
-   Ritmos por semana, da 4 à 11: [leve, tiros 400 m, ritmo de prova, 1 km forte, contínuo] em s/km. Meta da prova: 5:50/km (43:45). */
-const NEWP=[[418,311,365,332,375],[414,308,362,330,372],[411,305,360,327,370],[390,305,355,320,358],[390,305,355,320,358],[388,303,352,318,355],[388,303,350,316,353],[388,300,350,315,352]];
+   Ritmos por semana, da 4 à 11: [leve, tiros 400 m, ritmo de prova, 1 km forte, contínuo] em s/km. Meta da prova: 5:35/km (41:50), revista em 02/12 depois de 2,24 km em 10:55 (4:52/km). */
+const NEWP=[[418,311,365,332,375],[414,308,362,330,372],[411,305,360,327,370],[390,302,348,312,348],[390,302,345,310,346],[388,300,340,308,345],[388,300,337,306,343],[388,298,335,305,340]];
 /* replanejado em 30/11 (semanas 7 a 11): leve a 6:30, longão 10 s/km mais lento (letra G), qualidade nos ritmos abaixo; só ajustes da semana 7 em diante contam. */
 /* meia maratona (10/11): meta 2h15 = 6:24/km. Da semana 12 em diante os ritmos seguem melhorando devagar. */
 const HM_PACE=384;
@@ -1148,7 +1148,7 @@ function halfRuns(w){const k=w-11;
   const E=acc?["Leve + acelerações",nf(ek)+" km a {L} + 4 × 100 m acelerando a {T}, com 1 min parado entre eles",[["k",ek,"L"],["k",.4,"T"]]]:["Leve","Ritmo de conversa",[["k",ek,"L"]]];
   return [E,Q,L]}
 const PROVA21=["Prova · 21 km","3 primeiros km a 6:35, depois segure 6:22. Se sobrar, acelere nos últimos 3 km",[["k",3,395],["k",18.1,382]]];
-const PROVA=["Prova · 7,5 km","1º km a 6:00, depois segure 5:48. Se sobrar, acelere no último km",[["k",1,360],["k",6.5,348]]];
+const PROVA=["Prova · 7,5 km","1º km a 5:45, depois segure 5:33. Se sobrar, acelere no último km",[["k",1,345],["k",6.5,333]]];
 function runStats(segs){let km=0,sec=0,ak=0,as=0;const ps=new Set();
   segs.forEach(([u,v,pk,r])=>{const p=paceSec(pk);if(r!=="r")ps.add(Math.round(p));const dk=u==="k"?v:v*60/p,ds=u==="k"?v*p:v*60;km+=dk;sec+=ds;if(r!=="r"){ak+=dk;as+=ds}});
   return {km,avg:ak?as/ak:sec/km,mixed:ps.size>1,rest:ak<km}}
@@ -1274,7 +1274,7 @@ function genWeeks(P){
   }
   return out}
 function renderGoal(){const el=$("pl-goal"),rb=$("pl-redo");if(!el)return;const leg=isLegacy();rb.hidden=leg;
-  if(leg){el.hidden=false;el.innerHTML='Meta: <b>21 km em 29/05/2027</b> em 2h15 (6:24/km). No caminho, a <b>prova de 7,5 km em 31/12</b> (meta 5:50/km).';return}const P=PROFILE,goal=P.objetivo==="prova",NW=genNW(P),z=genPaces(P,0,NW);
+  if(leg){el.hidden=false;el.innerHTML='Meta: <b>21 km em 29/05/2027</b> em 2h15 (6:24/km). No caminho, a <b>prova de 7,5 km em 31/12</b> (meta 5:35/km).';return}const P=PROFILE,goal=P.objetivo==="prova",NW=genNW(P),z=genPaces(P,0,NW);
   const d=goal&&new Date(P.data_alvo+"T12:00:00");
   const lv=cooperLevel(P),hd=(P.nome?'<b>'+escH(P.nome)+'</b> · ':'')+'Plano de '+NW+' semanas. ',
     nv=lv!=null&&(P.idade||P.sexo)?'Pelo Cooper'+(P.idade?', para '+P.idade+' anos':'')+(P.sexo==="f"?' (feminino)':P.sexo==="m"?' (masculino)':'')+', seu nível é <b>'+LVN[lv]+'</b>; volume e progressão foram ajustados. ':'';

@@ -315,3 +315,8 @@ A lista completa de mudanças está nos commits do repositório (`git log`), de 
 - Volume: S7 21,5 km (consolidar) · S8 ~14 km (descarga do Acatenango: 1 km forte 3×, leve curto de 4 km na véspera, recuperação de 5 km no dia 13 só se as pernas estiverem bem) · S9 22,3 km (pico: ritmo de prova 2 × 2,5 km, longão 8,5) · S10 18,5 km (redução: simulado 3 km a ritmo de prova, longão 7) · S11 prova de 31/12 · S12 19,4 km (volta leve pós-prova, sem tiros).
 - Ajuste automático: só os treinos de qualidade (contínuo, ritmo de prova, 1 km forte, tiros, simulado, progressivo, fartlek) puxam o ritmo para mais rápido, no máximo −5 s/km por semana. Leve e longão só ficam mais leves se pular treinos ou correr bem abaixo do previsto. Os ajustes antigos (semanas 1 a 6) deixam de contar a partir da semana 7 (offs com semana ≥ 7).
 - Revisar o bloco da meia (semana 13 em diante) depois da prova de 31/12.
+
+## 02/12 — v119 · Meta e ritmos revistos após a prova de 2,24 km
+- Prova de 2,24 km em 10:55 (4:52/km; parciais 4:46, 4:59, 4:41; FC média 174, máx. 183; melhor 1 milha). Lançada em 02/12 no app. O alvo que eu tinha dado (5:03/km) foi conservador.
+- Meta da prova de 31/12 (7,5 km): de 5:50/km (43:45) para **5:35/km (41:50)**. Estratégia: 1º km a 5:45, depois 5:33, acelerar no último km. Texto do cartão do Plano atualizado.
+- Ritmos das semanas 7 a 11 (NEWP) mais rápidos na qualidade: prova 5:48→5:35, contínuo 5:48→5:40, 1 km forte 5:12→5:05, tiros 400 m 5:02→4:58. Leve (6:30) e longão (6:40) iguais, para preservar o corpo.
