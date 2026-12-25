@@ -1166,6 +1166,7 @@ const LIGHT=[];
 let START=new Date(2026,9,19);
 const ICK={run:"run",esc:"esc",inf:"inf",sup:"sup",abd:"abd"};
 // 19/11: toda escada até a subida do Acatenango vira o HIIT de 30 min (3 × 5 min vel. 5, 2 min vel. 10, 2 min vel. 14, 1 min vel. 16), com bolinhas
+const LIMPO_DE="2026-12-07",LIMPO_ATE="2026-12-25";
 const HIIT_DE="2026-11-19",HIIT_ATE="2026-12-11",HIIT_S=[[5,5],[2,10],[2,14],[1,16]];
 const HIIT={t:"Escada · HIIT",n:30,v:"30 min",hiit:true,d:"3 × ("+HIIT_S.map(([m,v])=>m+" min vel. "+v).join(" / ")+")"};
 function escIv(){let n=0;const G=[];for(let b=1;b<=3;b++)G.push({t:"Bloco "+b,s:HIIT_S.map(([m,v])=>({lb:m+" min",sp:"vel. "+v,vel:v,rest:true,lv:v<14,f:v>=14,n:n++}))});return G}
@@ -1183,7 +1184,7 @@ function planWeeks(){
                  [inf(w),esc(E[0])],[sup(w),esc(E[1])],[run(R[0]),abd],[inf(w)],[run(R[1]),sup(w)],[]]; // escada de sex 23 virou corrida em 27/10
     // semana 2: inferiores saíram da segunda (domingo anterior já tem pernas)
     else if(w===1) D=[[sup(w),esc(E[0])],[inf(w),run(R[0]),{...run(["Leve","30 min contínuos, ritmo de conversa",[["m",30,"L"]]]),ik:"run2"}],[abd,esc(E[1])],[inf(w),run(R[1])],[sup(w),esc(E[2])],[abd,run(R[2])],[]];
-    else if(w===9) D=[[inf(w),esc(E[0])],[run(R[0]),sup(w)],[esc(E[1]),abd],[run(R[1]),inf(w,"depois da corrida")],[run(RET[0]),sup(w)],[run(RET[1]),abd],[]];
+    else if(w===9) D=[[inf(w),esc(E[0])],[run(R[0]),sup(w)],[esc(E[1]),abd],[run(R[1]),inf(w,"depois da corrida")],[run(RET[0])],[run(RET[1]),abd],[]];
     else if(w===10) D=[[run(RET[2]),sup(w)],[abd],[run(RET[3])],[run(PROVA,true)],[],[sup(w),abd],[run(RET[4])]];
     // semana 8: Acatenango (sex 11/12 subida, sáb 12/12 descida); longão vai para domingo e sem pernas na véspera
     else if(w===7) D=[[inf(w),esc(E[0])],[run(R[1]),sup(w)],[esc(E[1]),abd],[run(R[0])],[{k:"esc",ik:"acat",t:"Subida do Acatenango",d:"Ritmo de conversa, passos curtos e pausas breves. Água e lanche a cada hora",v:"trilha",big:true}],[{k:"esc",ik:"acat",t:"Descida do Acatenango",d:"Cume ao amanhecer e descida com calma. Sem outros treinos",v:"trilha",big:true}],[run(R[2])]];
@@ -1192,6 +1193,7 @@ function planWeeks(){
     else D=[[inf(w),esc(E[0])],[run(R[0]),sup(w)],[esc(E[1]),abd],[run(R[1]),inf(w,"depois da corrida")],[esc(E[2]),sup(w)],[run(R[2]),abd],[]];
     const mon=addDays(START,7*w);
     return {t:WT[w],mon,days:D.map((items,i)=>{const date=addDays(mon,i),k=key(date);
+      if(k>=LIMPO_DE&&k<LIMPO_ATE)items=items.filter(it=>it.ik==="acat"); // 25/12: plano de 07 a 24/12 limpo, só o Acatenango fica
       return {date,items:k>=HIIT_DE&&k<HIIT_ATE?items.map(it=>it.k==="esc"&&!it.ik?{...it,...HIIT}:it):items}})};
   });
 }

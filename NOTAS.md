@@ -328,3 +328,7 @@ A lista completa de mudanças está nos commits do repositório (`git log`), de 
 - Semana da prova: seg 28 ritmo de prova curto (2 × 1 km a 5:50) + Superiores; ter 29 Abdômen; qua 30 Ativação; qui 31 PROVA; sáb 02/01 Superiores + Abdômen; dom 03/01 Leve de volta 4 km.
 - Ajuste semana 10 gravado na mão (dr 0, dl −10) para o app não somar mais "0 de N treinos" e para o leve voltar a 6:28 (os +10 dos ajustes das semanas 8 e 9 ficavam para sempre).
 - Bloco da meia (semana 12+) mais gradual: longão 9,5 km → 19 km (era 10,5), volume 22 + 0,9/semana (era 24 + 0,8), escada começa em 16 min (era 19), leve 6:32 → 6:24 (era 6:38 → 6:30). Meta da meia (2h15) mantida até o resultado de 31/12.
+
+## 25/12 — v121
+- Aba Plano limpa de 07/12 a 24/12 (constantes LIMPO_DE/LIMPO_ATE no planWeeks): só ficam subida (11/12) e descida (12/12) do Acatenango. Moves de 07/12 em diante apagados.
+- Hoje (25/12): só a corrida de 4 km, sem Superiores. A partir de 26/12 fica como na v120; o resto será ajustado pelo pace de hoje.
