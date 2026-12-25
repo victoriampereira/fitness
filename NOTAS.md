@@ -320,3 +320,11 @@ A lista completa de mudanças está nos commits do repositório (`git log`), de 
 - Prova de 2,24 km em 10:55 (4:52/km; parciais 4:46, 4:59, 4:41; FC média 174, máx. 183; melhor 1 milha). Lançada em 02/12 no app. O alvo que eu tinha dado (5:03/km) foi conservador.
 - Meta da prova de 31/12 (7,5 km): de 5:50/km (43:45) para **5:35/km (41:50)**. Estratégia: 1º km a 5:45, depois 5:33, acelerar no último km. Texto do cartão do Plano atualizado.
 - Ritmos das semanas 7 a 11 (NEWP) mais rápidos na qualidade: prova 5:48→5:35, contínuo 5:48→5:40, 1 km forte 5:12→5:05, tiros 400 m 5:02→4:58. Leve (6:30) e longão (6:40) iguais, para preservar o corpo.
+
+## 25/12 — v120 · Retomada depois de ~19 dias parada
+- Última corrida lançada: 06/12 (5 km). Viagem, dieta fora do plano, nenhum treino até 25/12. Prova de 31/12 mantida.
+- Meta da prova (7,5 km): 5:35 → **5:50/km (43:45)**, estimativa minha porque não houve resposta sobre a meta. Estratégia: 1º km a 6:00, depois 5:48. Cartão do Plano atualizado.
+- Semana de 21/12: sex 25 Retomada 4 km leve + Superiores; sáb 26 Leve 5 km + Abdômen; dom 27 livre (sem escada nem inferiores).
+- Semana da prova: seg 28 ritmo de prova curto (2 × 1 km a 5:50) + Superiores; ter 29 Abdômen; qua 30 Ativação; qui 31 PROVA; sáb 02/01 Superiores + Abdômen; dom 03/01 Leve de volta 4 km.
+- Ajuste semana 10 gravado na mão (dr 0, dl −10) para o app não somar mais "0 de N treinos" e para o leve voltar a 6:28 (os +10 dos ajustes das semanas 8 e 9 ficavam para sempre).
+- Bloco da meia (semana 12+) mais gradual: longão 9,5 km → 19 km (era 10,5), volume 22 + 0,9/semana (era 24 + 0,8), escada começa em 16 min (era 19), leve 6:32 → 6:24 (era 6:38 → 6:30). Meta da meia (2h15) mantida até o resultado de 31/12.
