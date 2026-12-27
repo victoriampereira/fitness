@@ -24,7 +24,7 @@ body{margin:0}
 :root{
   --bg:#FFFFFF; --ink:#141414; --muted:#8A8A8A; --line:#ECECEC; --soft:#F4F4F4;
   --fill:#141414; --fill-ink:#FFFFFF;
-  --inf:#E5484D; --sup:#3E7BFA; --abd:#2FA36B; --run:#F26B1D; --esc:#8B5CF6;--ciclismo:#0E9AA7;--natacao:#27408B;--yoga:#D6409F;--pilates:#C99A12;--caminhada:#7C8F2A;
+  --inf:#E5484D; --sup:#3E7BFA; --abd:#2FA36B; --run:#F26B1D; --esc:#8B5CF6;--ciclismo:#475569;--natacao:#27408B;--yoga:#D6409F;--pilates:#C99A12;--caminhada:#7C8F2A;
   --font:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
   --label:"Inter","Manrope",system-ui,-apple-system,sans-serif;
   color-scheme:light;
@@ -756,7 +756,7 @@ button.h-card{cursor:pointer}
       <div><b id="w-esc">0</b><span>escada</span></div>
       <div><b id="w-mus">0</b><span>musculação</span></div>
       <div><b id="w-abd">0</b><span>abdômen</span></div>
-      <div id="w-ext-box" hidden><b id="w-ext">0</b><span>outras</span></div>
+      <div id="w-ext-box" hidden><b id="w-ext">0</b><span id="w-ext-l">outras</span></div>
     </div>
     <div class="days" id="days"></div>
   </section>
@@ -876,8 +876,8 @@ const SVG={
 };
 const NAME={inf:"Inferiores",sup:"Superiores",abd:"Abdômen"};
 /* atividades extras que a pessoa pode incluir (ícone e cor próprios) */
-const EXT={ciclismo:{n:"Ciclismo",card:1},natacao:{n:"Natação",card:1},yoga:{n:"Yoga",card:0},pilates:{n:"Pilates",card:0},caminhada:{n:"Caminhada",card:1}};
-const extKeys=()=>{const set=new Set(((typeof PROFILE!=="undefined"&&PROFILE&&PROFILE.extras)||[]).map(e=>e.k).filter(k=>EXT[k]));Object.values(days).forEach(v=>Object.keys(v.ext||{}).forEach(k=>{if(EXT[k]&&v.ext[k]>0)set.add(k)}));return Object.keys(EXT).filter(k=>set.has(k))};
+const EXT={ciclismo:{n:"Bicicleta",card:1},natacao:{n:"Natação",card:1},yoga:{n:"Yoga",card:0},pilates:{n:"Pilates",card:0},caminhada:{n:"Caminhada",card:1}};
+const extKeys=()=>{const set=new Set(((typeof PROFILE!=="undefined"&&PROFILE&&PROFILE.extras)||[]).map(e=>e.k).filter(k=>EXT[k]));Object.values(days).forEach(v=>Object.keys(v.ext||{}).forEach(k=>{if(EXT[k]&&v.ext[k]>0)set.add(k)}));set.add("ciclismo");return Object.keys(EXT).filter(k=>set.has(k))};
 const extSum=d=>Object.values((d&&d.ext)||{}).reduce((a,v)=>a+(+v||0),0);
 const ic=(t,sz)=>'<span class="ic'+(sz?' '+sz:'')+'" style="--c:var(--'+t+')" aria-hidden="true"><svg viewBox="0 0 24 24">'+SVG[t]+'</svg></span>';
 document.querySelectorAll("[data-ic]").forEach(el=>{el.outerHTML=ic(el.dataset.ic,el.dataset.sz)});
@@ -962,7 +962,7 @@ function render(){
   $("w-esc").innerHTML=nf(W.reduce((a,d)=>a+(+d.esc||0),0))+"<small>min</small>";
   {const n=W.filter(d=>d.inf||d.sup).length;$("w-mus").innerHTML=n+"<small>"+(n===1?"dia":"dias")+"</small>"}
   {const n=W.filter(d=>d.abd).length;$("w-abd").innerHTML=n+"<small>"+(n===1?"dia":"dias")+"</small>"}
-  {const xs=extKeys(),box=$("w-ext-box");box.hidden=!xs.length;box.parentNode.style.gridTemplateColumns=xs.length?"repeat(5,1fr)":"";$("w-ext").innerHTML=nf(W.reduce((a,d)=>a+extSum(d),0))+"<small>min</small>"}
+  {const xs=extKeys(),box=$("w-ext-box");box.hidden=!xs.length;box.parentNode.style.gridTemplateColumns=xs.length?"repeat(5,1fr)":"";$("w-ext").innerHTML=nf(W.reduce((a,d)=>a+extSum(d),0))+"<small>min</small>";$("w-ext-l").textContent=xs.length===1&&xs[0]==="ciclismo"?"bicicleta":"outras"}
   $("days").innerHTML=wk.filter(d=>d<=t).reverse().map(d=>{const k=key(d),v=days[k]||{};
     const body=active(v)?actsHTML(v):(k===tk?'<span class="add" aria-label="Lançar hoje">+</span>':'<span class="rest">Descanso</span>');
     return '<button type="button" class="day'+(k===tk?' today':'')+'" data-k="'+k+'"><div><div class="dn">'+d.getDate()+'</div><div class="dw">'+(k===tk?"Hoje":DW[d.getDay()])+'</div></div><div class="acts">'+body+'</div></button>'}).join("");
@@ -1710,7 +1710,7 @@ function openDay(k){
   $("sh-t").textContent=k===tk?"Hoje":k===key(addDays(today0(),-1))?"Ontem":d.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"short"});
   ["inf","sup","abd"].forEach(f=>$("tg-"+f).setAttribute("aria-pressed",String(!!v[f])));
   $("in-km").value=nf(v.km||0);$("in-pace").value=v.pace?mmss(v.pace):"";$("in-esc").value=nf(v.esc||0);$("err").textContent="";
-  $("sh-ext").innerHTML=extKeys().map(x=>'<div class="meter"><div class="meter-h"><strong>'+ic(x,"md")+EXT[x].n+'</strong><span>0 = não fiz</span></div><div class="ctl"><button type="button" class="st" data-f="x-'+x+'" data-s="-5" aria-label="Menos 5 minutos">−</button><input id="in-x-'+x+'" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="Minutos de '+EXT[x].n+'" value="'+nf((v.ext||{})[x]||0)+'"><em>min</em><button type="button" class="st" data-f="x-'+x+'" data-s="5" aria-label="Mais 5 minutos">+</button></div><div class="chips" data-f="x-'+x+'"><button type="button" class="chip zero" data-v="0">Não fiz</button>'+[20,30,45,60].map(m=>'<button type="button" class="chip" data-v="'+m+'">'+m+' min</button>').join("")+'</div></div>').join("");
+  $("sh-ext").innerHTML=extKeys().map(x=>'<div class="meter"><div class="meter-h"><strong>'+ic(x,"md")+EXT[x].n+'</strong><span>0 = não fiz</span></div><div class="ctl"><button type="button" class="st" data-f="x-'+x+'" data-s="-'+(x==="ciclismo"?1:5)+'" aria-label="Menos '+(x==="ciclismo"?1:5)+' minutos">−</button><input id="in-x-'+x+'" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="Minutos de '+EXT[x].n+'" value="'+nf((v.ext||{})[x]||0)+'"><em>min</em><button type="button" class="st" data-f="x-'+x+'" data-s="'+(x==="ciclismo"?1:5)+'" aria-label="Mais '+(x==="ciclismo"?1:5)+' minutos">+</button></div><div class="chips" data-f="x-'+x+'"><button type="button" class="chip zero" data-v="0">Não fiz</button>'+(x==="ciclismo"?[10,15,20,30,45]:[20,30,45,60]).map(m=>'<button type="button" class="chip" data-v="'+m+'">'+m+' min</button>').join("")+'</div></div>').join("");
   $("sheet").classList.add("open");$("scrim").classList.add("open");$("sheet").setAttribute("aria-hidden","false");
   setTimeout(()=>$("tg-inf").focus(),50);
 }

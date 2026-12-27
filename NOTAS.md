@@ -332,3 +332,7 @@ A lista completa de mudanças está nos commits do repositório (`git log`), de 
 ## 25/12 — v121
 - Aba Plano limpa de 07/12 a 24/12 (constantes LIMPO_DE/LIMPO_ATE no planWeeks): só ficam subida (11/12) e descida (12/12) do Acatenango. Moves de 07/12 em diante apagados.
 - Hoje (25/12): só a corrida de 4 km, sem Superiores. A partir de 26/12 fica como na v120; o resto será ajustado pelo pace de hoje.
+
+## 27/12 (v122) Bicicleta
+- Ciclismo (extra existente) virou "Bicicleta", sempre disponível no lançamento do dia (como a Escada): minutos com −/+ de 1, atalhos 10/15/20/30/45 min.
+- Cor grafite azulado #475569, ícone de bicicleta de lado. Resumo da semana mostra "bicicleta" quando é a única extra.
