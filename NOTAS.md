@@ -336,3 +336,10 @@ A lista completa de mudanças está nos commits do repositório (`git log`), de 
 ## 27/12 (v122) Bicicleta
 - Ciclismo (extra existente) virou "Bicicleta", sempre disponível no lançamento do dia (como a Escada): minutos com −/+ de 1, atalhos 10/15/20/30/45 min.
 - Cor grafite azulado #475569, ícone de bicicleta de lado. Resumo da semana mostra "bicicleta" quando é a única extra.
+
+## 28/12 (v123) Plano refeito por dor no joelho
+- 27/12: tentou correr e teve muita dor no joelho. Prova de 7,5 km (31/12) saiu do plano; sem corrida e sem escada.
+- Semanas 28/12–10/01: bicicleta (20→40 min), caminhada de teste, superiores e abdômen. Sem Inferiores.
+- 18/01–14/02: volta à corrida só se sem dor: corre e caminha (1/2 min, 2/1, 4/1), depois leve contínuo 20/25/30 min. Inferiores leves a partir de 25/01.
+- 15/02: retoma Escada e o bloco da meia (21 km em 29/05/2027) recomeça do básico (k = semana − 18; longão de 7 a 18 km; qualidade começa pelo contínuo).
+- Bicicleta e Caminhada ficam sempre disponíveis no lançamento do dia (extKeys).

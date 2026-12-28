@@ -877,7 +877,7 @@ const SVG={
 const NAME={inf:"Inferiores",sup:"Superiores",abd:"Abdômen"};
 /* atividades extras que a pessoa pode incluir (ícone e cor próprios) */
 const EXT={ciclismo:{n:"Bicicleta",card:1},natacao:{n:"Natação",card:1},yoga:{n:"Yoga",card:0},pilates:{n:"Pilates",card:0},caminhada:{n:"Caminhada",card:1}};
-const extKeys=()=>{const set=new Set(((typeof PROFILE!=="undefined"&&PROFILE&&PROFILE.extras)||[]).map(e=>e.k).filter(k=>EXT[k]));Object.values(days).forEach(v=>Object.keys(v.ext||{}).forEach(k=>{if(EXT[k]&&v.ext[k]>0)set.add(k)}));set.add("ciclismo");return Object.keys(EXT).filter(k=>set.has(k))};
+const extKeys=()=>{const set=new Set(((typeof PROFILE!=="undefined"&&PROFILE&&PROFILE.extras)||[]).map(e=>e.k).filter(k=>EXT[k]));Object.values(days).forEach(v=>Object.keys(v.ext||{}).forEach(k=>{if(EXT[k]&&v.ext[k]>0)set.add(k)}));set.add("ciclismo");set.add("caminhada");return Object.keys(EXT).filter(k=>set.has(k))};
 const extSum=d=>Object.values((d&&d.ext)||{}).reduce((a,v)=>a+(+v||0),0);
 const ic=(t,sz)=>'<span class="ic'+(sz?' '+sz:'')+'" style="--c:var(--'+t+')" aria-hidden="true"><svg viewBox="0 0 24 24">'+SVG[t]+'</svg></span>';
 document.querySelectorAll("[data-ic]").forEach(el=>{el.outerHTML=ic(el.dataset.ic,el.dataset.sz)});
@@ -962,7 +962,7 @@ function render(){
   $("w-esc").innerHTML=nf(W.reduce((a,d)=>a+(+d.esc||0),0))+"<small>min</small>";
   {const n=W.filter(d=>d.inf||d.sup).length;$("w-mus").innerHTML=n+"<small>"+(n===1?"dia":"dias")+"</small>"}
   {const n=W.filter(d=>d.abd).length;$("w-abd").innerHTML=n+"<small>"+(n===1?"dia":"dias")+"</small>"}
-  {const xs=extKeys(),box=$("w-ext-box");box.hidden=!xs.length;box.parentNode.style.gridTemplateColumns=xs.length?"repeat(5,1fr)":"";$("w-ext").innerHTML=nf(W.reduce((a,d)=>a+extSum(d),0))+"<small>min</small>";$("w-ext-l").textContent=xs.length===1&&xs[0]==="ciclismo"?"bicicleta":"outras"}
+  {const xs=extKeys(),box=$("w-ext-box");box.hidden=!xs.length;box.parentNode.style.gridTemplateColumns=xs.length?"repeat(5,1fr)":"";$("w-ext").innerHTML=nf(W.reduce((a,d)=>a+extSum(d),0))+"<small>min</small>";$("w-ext-l").textContent="bicicleta e outras"}
   $("days").innerHTML=wk.filter(d=>d<=t).reverse().map(d=>{const k=key(d),v=days[k]||{};
     const body=active(v)?actsHTML(v):(k===tk?'<span class="add" aria-label="Lançar hoje">+</span>':'<span class="rest">Descanso</span>');
     return '<button type="button" class="day'+(k===tk?' today':'')+'" data-k="'+k+'"><div><div class="dn">'+d.getDate()+'</div><div class="dw">'+(k===tk?"Hoje":DW[d.getDay()])+'</div></div><div class="acts">'+body+'</div></button>'}).join("");
@@ -1134,17 +1134,24 @@ const RUNS=[
  [["Ativação","3 km a {L} + 3 × 200 m a {F}, com 1 min parado entre eles",[["k",3,"L"],["k",.6,"F"]]]]
 ];
 // semanas 12 a 32 (índices 11 a 31): rumo aos 21 km em 29/05/2027; total da semana sempre crescendo até a semana 30
-function halfRuns(w){const k=w-11;
-  if(w===11)return [["Leve de volta","Depois da prova: bem solto, sem olhar o pace",[["k",5,"L"]]],["Leve + acelerações","5 km a {L} + 4 × 100 m acelerando a {T}, com 1 min parado entre eles",[["k",5,"L"],["k",.4,"T"]]],["Longão","Tudo no mesmo ritmo",[["k",8,"G"]]]];
+function halfRuns(w){const k=w-18;
+  // 28/12: joelho. Semanas 12 e 13 sem corrida; volta gradual (corre e caminha) nas semanas 14 a 17; bloco da meia a partir da 19
+  if(w===11||w===12)return [];
+  const WK=600,cc=(n,a,b)=>["Corre e caminha",n+" × ("+a+" min a {L} + "+b+" min caminhando). Só corra se estiver sem dor; se doer, caminhe e pare",[["m",n*a,"L"],["m",n*b,WK]]];
+  if(w===13){const x=cc(8,1,2);return [x,x,x]}
+  if(w===14){const x=cc(6,2,1);return [x,x,x]}
+  if(w===15){const x=cc(5,4,1);return [x,x,x]}
+  if(w===16)return [["Leve contínuo","20 min a {L}, sem caminhar",[["m",20,"L"]]],["Leve contínuo","25 min a {L}, sem caminhar",[["m",25,"L"]]],["Leve contínuo","30 min a {L}, sem caminhar",[["m",30,"L"]]]];
+  if(w===17)return [["Leve","Ritmo de conversa",[["k",5,"L"]]],["Leve","Ritmo de conversa",[["k",5,"L"]]],["Longão leve","Tudo no mesmo ritmo, sem olhar o pace",[["k",6,"G"]]]];
   if(w===30)return [["Leve","Ritmo de conversa",[["k",7,"L"]]],["Ritmo de meia","10 min a {L} + 2 × 2 km a {H}, com 2 min parado entre eles + 5 min solto a {L}",[["m",10,"L"],["k",4,"H"],["m",5,"L"]]],["Longão","Polimento: mais curto para chegar descansada",[["k",12,"G"]]]];
   if(w===31)return [["Leve","Ritmo de conversa",[["k",5,"L"]]],["Ativação","3 km a {L} + 4 × 200 m a {H}, com 1 min parado entre eles",[["k",3,"L"],["k",.8,"H"]]]];
-  const lng=Math.min(19,Math.round((9+0.55*k)*2)/2),q=k%4;let Q;
+  const lng=Math.min(18,Math.round((7+0.8*k)*2)/2),q=(k+3)%4;let Q;
   if(q===0){const n=Math.min(12,8+Math.floor(k/4));Q=["Tiros de 400 m","15 min a {L} + "+n+" × 400 m a {T}, com 90 s parado entre eles + 10 min solto a {L}",[["m",15,"L"],["k",n*.4,"T"],["m",10,"L"]]]}
   else if(q===1){const n=k<9?2:3;Q=["Ritmo de meia","10 min a {L} + "+n+" × 3 km a {H}, com 2 min parado entre eles + 5 min solto a {L}",[["m",10,"L"],["k",3*n,"H"],["m",5,"L"]]]}
   else if(q===2){const n=Math.min(7,5+Math.floor(k/6));Q=["1 km forte","15 min a {L} + "+n+" × 1 km a {F}, com 2 min parado entre eles + 10 min solto a {L}",[["m",15,"L"],["k",n,"F"],["m",10,"L"]]]}
   else{const c=Math.min(8,4+Math.round(k/4));Q=["Contínuo","1,5 km a {L} + "+nf(c)+" km a {C} + 1 km solto a {L}",[["k",1.5,"L"],["k",c,"C"],["k",1,"L"]]]}
   const L=lng>=12&&k%3===2?["Longão com final forte",nf(lng-3)+" km a {L} + 3 km a {H}",[["k",lng-3,"G"],["k",3,"H"]]]:["Longão",lng===19?"O mais longo do plano":"Tudo no mesmo ritmo",[["k",lng,"G"]]];
-  const acc=k%3===1,target=22+0.9*k,qk=runStats(Q[2]).km,ek=Math.max(5,Math.min(12,Math.round((target-lng-qk-(acc?.4:0))*10)/10));
+  const acc=k%3===1,target=17+k,qk=runStats(Q[2]).km,ek=Math.max(5,Math.min(12,Math.round((target-lng-qk-(acc?.4:0))*10)/10));
   const E=acc?["Leve + acelerações",nf(ek)+" km a {L} + 4 × 100 m acelerando a {T}, com 1 min parado entre eles",[["k",ek,"L"],["k",.4,"T"]]]:["Leve","Ritmo de conversa",[["k",ek,"L"]]];
   return [E,Q,L]}
 const PROVA21=["Prova · 21 km","3 primeiros km a 6:35, depois segure 6:22. Se sobrar, acelere nos últimos 3 km",[["k",3,395],["k",18.1,382]]];
@@ -1159,9 +1166,9 @@ for(let w=11;w<=31;w++)RUNS.push(null); // preenchidas por halfRuns() já com os
 // 16/11: escada aumentada a partir de 17/11 para a subida do Acatenango (11/12): pico de 30 min na semana 7, semana 8 leve, depois volta gradual
 const ESC=[[5,5,6],[6,7,7],[8,8,9],[12,12,13],[13,18,20],[20,22,25],[22,25,30],[20,12],[15,18,18],[15,15,12],[10]];
 // semanas 12+: +1 min por semana até 30 min por sessão; polimento e semana da meia mais leves
-for(let w=11;w<=31;w++){const b=Math.min(30,16+(w-11));ESC.push(w===31?[10]:w===30?[15,15]:[b,b,Math.min(30,b+1)])}
-const WT=["Volta aos treinos","Base","Base","Construção","Construção","Construção","Construção","Construção","Pico","Pico","Prova de 7,5 km"];
-for(let w=11;w<=31;w++)WT.push(w<=14?"Base da meia":w<=21?"Construção":w<=28?"Específico":w===29?"Pico":w===30?"Polimento":"Semana da meia");
+for(let w=11;w<=31;w++){const b=w<=16?0:Math.min(30,10+2*(w-17));ESC.push(w===31?[10]:w===30?[15,15]:[b,b,Math.min(30,b+1)])}
+const WT=["Volta aos treinos","Base","Base","Construção","Construção","Construção","Construção","Construção","Pico","Pico","Recuperação do joelho"];
+for(let w=11;w<=31;w++)WT.push(w<=12?"Recuperação do joelho":w<=16?"Volta à corrida":w<=19?"Base da meia":w<=25?"Construção":w<=28?"Específico":w===29?"Pico":w===30?"Polimento":"Semana da meia");
 const LIGHT=[];
 let START=new Date(2026,9,19);
 const ICK={run:"run",esc:"esc",inf:"inf",sup:"sup",abd:"abd"};
@@ -1174,6 +1181,7 @@ function planWeeks(){
   let z,fill;
   const run=(r,big)=>{const st=runStats(r[2]);return {k:"run",t:big?r[0]:"Corrida · "+r[0],d:fill(r[1]),avg:st.avg,n:Math.round(st.km*10)/10,v:nf(Math.round(st.km*10)/10)+" km",p:(st.mixed?"média ":"")+mmss(st.avg)+"/km",big}};
   const esc=m=>({k:"esc",t:"Escada",n:m,v:m+" min"});
+  const bike=m=>({k:"ciclismo",t:"Bicicleta",n:m,v:m+" min"}),walk=m=>({k:"caminhada",t:"Caminhada",n:m,v:m+" min"});
   const inf=(w,extra)=>({k:"inf",t:"Inferiores"});
   const sup=w=>({k:"sup",t:"Superiores"});
   const abd={k:"abd",t:"Abdômen"};
@@ -1185,7 +1193,11 @@ function planWeeks(){
     // semana 2: inferiores saíram da segunda (domingo anterior já tem pernas)
     else if(w===1) D=[[sup(w),esc(E[0])],[inf(w),run(R[0]),{...run(["Leve","30 min contínuos, ritmo de conversa",[["m",30,"L"]]]),ik:"run2"}],[abd,esc(E[1])],[inf(w),run(R[1])],[sup(w),esc(E[2])],[abd,run(R[2])],[]];
     else if(w===9) D=[[inf(w),esc(E[0])],[run(R[0]),sup(w)],[esc(E[1]),abd],[run(R[1]),inf(w,"depois da corrida")],[run(RET[0])],[run(RET[1]),abd],[]];
-    else if(w===10) D=[[run(RET[2]),sup(w)],[abd],[run(RET[3])],[run(PROVA,true)],[],[sup(w),abd],[run(RET[4])]];
+    // 28/12: dor no joelho ao tentar correr em 27/12: sem corrida, sem escada e sem prova; bicicleta leve, superiores e abdômen
+    else if(w===10) D=[[bike(20),sup(w)],[abd],[bike(25)],[bike(30)],[],[sup(w),abd],[bike(30)]];
+    else if(w===11) D=[[bike(30),sup(w)],[abd],[bike(30)],[walk(30)],[sup(w),abd],[bike(35)],[]];
+    else if(w===12) D=[[bike(35),sup(w)],[walk(35)],[abd],[bike(35)],[walk(40),sup(w)],[bike(40),abd],[]];
+    else if(w>=13&&w<=16) D=[[run(R[0]),sup(w)],[bike(30),abd],[],[run(R[1])].concat(w>=14?[inf(w)]:[]),[bike(30),sup(w)],[run(R[2]),abd],[]];
     // semana 8: Acatenango (sex 11/12 subida, sáb 12/12 descida); longão vai para domingo e sem pernas na véspera
     else if(w===7) D=[[inf(w),esc(E[0])],[run(R[1]),sup(w)],[esc(E[1]),abd],[run(R[0])],[{k:"esc",ik:"acat",t:"Subida do Acatenango",d:"Ritmo de conversa, passos curtos e pausas breves. Água e lanche a cada hora",v:"trilha",big:true}],[{k:"esc",ik:"acat",t:"Descida do Acatenango",d:"Cume ao amanhecer e descida com calma. Sem outros treinos",v:"trilha",big:true}],[run(R[2])]];
     else if(w===30) D=[[inf(w),esc(E[0])],[run(R[0]),sup(w)],[abd],[run(R[1])],[esc(E[1]),sup(w)],[run(R[2]),abd],[]];
@@ -1279,7 +1291,7 @@ function genWeeks(P){
   }
   return out}
 function renderGoal(){const el=$("pl-goal"),rb=$("pl-redo");if(!el)return;const leg=isLegacy();rb.hidden=leg;
-  if(leg){el.hidden=false;el.innerHTML='Meta: <b>21 km em 29/05/2027</b> em 2h15 (6:24/km). No caminho, a <b>prova de 7,5 km em 31/12</b> (meta 5:50/km, revista em 25/12 depois da pausa).';return}const P=PROFILE,goal=P.objetivo==="prova",NW=genNW(P),z=genPaces(P,0,NW);
+  if(leg){el.hidden=false;el.innerHTML='Meta: <b>21 km em 29/05/2027</b> em 2h15 (6:24/km). Por causa da dor no joelho (27/12), a prova de 7,5 km em 31/12 saiu do plano: semanas de bicicleta e caminhada, depois volta gradual à corrida.';return}const P=PROFILE,goal=P.objetivo==="prova",NW=genNW(P),z=genPaces(P,0,NW);
   const d=goal&&new Date(P.data_alvo+"T12:00:00");
   const lv=cooperLevel(P),hd=(P.nome?'<b>'+escH(P.nome)+'</b> · ':'')+'Plano de '+NW+' semanas. ',
     nv=lv!=null&&(P.idade||P.sexo)?'Pelo Cooper'+(P.idade?', para '+P.idade+' anos':'')+(P.sexo==="f"?' (feminino)':P.sexo==="m"?' (masculino)':'')+', seu nível é <b>'+LVN[lv]+'</b>; volume e progressão foram ajustados. ':'';
